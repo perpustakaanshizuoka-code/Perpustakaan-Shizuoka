@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log Masuk / Daftar - Perpustakaan Shizuoka</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .login-toggle-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .toggle-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      background: #f1f1f1;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: all 0.2s;
+    }
+    .toggle-btn.active {
+      background: #b71c1c;
+      color: white;
+      border-color: #b71c1c;
+    }
+    .auth-mode-link {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.85rem;
+    }
+    .auth-mode-link a {
+      color: #b71c1c;
+      font-weight: bold;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-right">
+      <a href="index.html" class="logo-button">
+        <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+      </a>
+      <div class="brand-title">
+        <h1>Perpustakaan Shizuoka</h1>
+        <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+      </div>
+    </div>
+
+    <nav class="nav-left">
+      <div class="nav-left-group" style="display: flex; align-items: center; gap: 12px;">
+        <a href="index.html" class="btn">Home</a>
+        <a href="https://perpustakaan.mara.gov.my:8000/" target="_blank" class="btn" style="background: #28a745; color: white;">Sistem Koha Staf</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <div class="card login-box" style="max-width: 420px; margin: 40px auto;">
+      <h3 id="form-title" style="text-align: center; margin-bottom: 20px;">Log Masuk Portal</h3>
+      
+      <!-- Pilihan Peranan -->
+      <div class="login-toggle-group" id="role-toggle-sec">
+        <button type="button" id="btn-role-user" class="toggle-btn active" onclick="selectRole('user')">Pelajar</button>
+        <button type="button" id="btn-role-admin" class="toggle-btn" onclick="selectRole('admin')">Staf / Admin</button>
+      </div>
+
+      <!-- BORANG LOG MASUK / DAFTAR -->
+      <form id="auth-form">
+        
+        <!-- Ruangan khas pendaftaran pelajar -->
+        <div id="register-fields" class="hidden">
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="reg-nama">Nama Penuh</label>
+            <input type="text" id="reg-nama" placeholder="Cth: Ahmad bin Ali" style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="reg-matrik">No. Matrik</label>
+            <input type="text" id="reg-matrik" placeholder="Cth: 31230001" style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+          </div>
+          <div class="form-group" style="margin-bottom: 12px;">
+            <label for="reg-phone">No. Telefon</label>
+            <input type="tel" id="reg-phone" placeholder="Cth: 0123456789" style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 12px;">
+          <label for="auth-email" id="lbl-email">Emel / ID Pengguna</label>
+          <input type="text" id="auth-email" required placeholder="Masukkan emel / ID" style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="auth-pass">Kata Laluan</label>
+          <input type="password" id="auth-pass" required placeholder="••••••••" style="width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;">
+        </div>
+
+        <button type="submit" id="submit-btn" style="width: 100%; margin-top: 5px; background: #b71c1c; color: white; border: none; padding: 10px; font-weight: bold; border-radius: 4px; cursor: pointer;">Log Masuk</button>
+      </form>
+
+      <div class="auth-mode-link" id="toggle-mode-sec">
+        <span id="mode-text">Belum ada akaun pelajar?</span> 
+        <a id="mode-toggle-btn" onclick="toggleAuthMode()">Daftar Akaun</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCsUiMDYZrWaB0WU2jAFGA-1BDhrGIN_MU",
+      authDomain: "shizuoka-library.firebaseapp.com",
+      projectId: "shizuoka-library",
+      storageBucket: "shizuoka-library.firebasestorage.app",
+      messagingSenderId: "680884767902",
+      appId: "1:6808847767902:web:131ff063a25885a64ebf8f",
+      measurementId: "G-40MPVEK8W3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    // URL Webhook Google Sheet Senarai Pengguna
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyHCpILkbJISHmZ5QVwKbzqekFILB9aJk2My4cL6qNA9aZDZ6HKLaROrdEJ71Bnqmr4/exec";
+
+    let selectedRole = 'user';
+    let isRegisterMode = false;
+
+    // Tukar Peranan (Pelajar vs Admin)
+    window.selectRole = function(role) {
+      selectedRole = role;
+      if (role === 'user') {
+        document.getElementById('btn-role-user').classList.add('active');
+        document.getElementById('btn-role-admin').classList.remove('active');
+        document.getElementById('toggle-mode-sec').style.display = 'block';
+        document.getElementById('lbl-email').textContent = 'Emel Pelajar';
+      } else {
+        document.getElementById('btn-role-admin').classList.add('active');
+        document.getElementById('btn-role-user').classList.remove('active');
+        document.getElementById('toggle-mode-sec').style.display = 'none';
+        document.getElementById('lbl-email').textContent = 'Nama Pengguna Admin';
+        if (isRegisterMode) toggleAuthMode(); // Reset ke borang login
+      }
+    };
+
+    // Tukar Mod Mod (Log Masuk vs Daftar)
+    window.toggleAuthMode = function() {
+      isRegisterMode = !isRegisterMode;
+      const regFields = document.getElementById('register-fields');
+      const submitBtn = document.getElementById('submit-btn');
+      const formTitle = document.getElementById('form-title');
+      const modeText = document.getElementById('mode-text');
+      const modeBtn = document.getElementById('mode-toggle-btn');
+
+      if (isRegisterMode) {
+        regFields.classList.remove('hidden');
+        document.getElementById('reg-nama').required = true;
+        document.getElementById('reg-matrik').required = true;
+        document.getElementById('reg-phone').required = true;
+        submitBtn.textContent = 'Daftar Akaun';
+        formTitle.textContent = 'Pendaftaran Akaun Pelajar';
+        modeText.textContent = 'Sudah mempunyai akaun?';
+        modeBtn.textContent = 'Log Masuk';
+      } else {
+        regFields.classList.add('hidden');
+        document.getElementById('reg-nama').required = false;
+        document.getElementById('reg-matrik').required = false;
+        document.getElementById('reg-phone').required = false;
+        submitBtn.textContent = 'Log Masuk';
+        formTitle.textContent = 'Log Masuk Portal';
+        modeText.textContent = 'Belum ada akaun pelajar?';
+        modeBtn.textContent = 'Daftar Akaun';
+      }
+    };
+
+    // Hantar Borang
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inputUser = document.getElementById('auth-email').value;
+      const inputPass = document.getElementById('auth-pass').value;
+
+      if (selectedRole === 'admin') {
+        // LOG MASUK ADMIN
+        if (inputUser === "admin" && inputPass === "psp8090") {
+          localStorage.setItem('adminLoggedIn', 'true');
+          window.location.href = "admin.html";
+        } else {
+          alert("Nama Pengguna atau Kata Laluan Admin Salah.");
+        }
+      } else {
+        if (isRegisterMode) {
+          // PENDAFTARAN PELAJAR BAHARU
+          const nama = document.getElementById('reg-nama').value;
+          const noMatrik = document.getElementById('reg-matrik').value;
+          const noPhone = document.getElementById('reg-phone').value;
+
+          try {
+            // 1. Cipta akaun dalam Firebase Auth
+            const userCredential = await createUserWithEmailAndPassword(auth, inputUser, inputPass);
+            const uid = userCredential.user.uid;
+
+            // 2. Hantar Data Profil ke Google Sheet via Webhook
+            const payload = {
+              uid: uid,
+              nama: nama,
+              noMatrik: noMatrik,
+              emel: inputUser,
+              noPhone: noPhone,
+              tarikhDaftar: new Date().toLocaleString("ms-MY")
+            };
+
+            fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+
+            alert("Pendaftaran berjaya! Anda akan dilencongkan ke Portal Pelajar.");
+            window.location.href = "user.html";
+
+          } catch (error) {
+            alert("Ralat Pendaftaran: " + error.message);
+          }
+
+        } else {
+          // LOG MASUK PELAJAR SEDIA ADA
+          try {
+            await signInWithEmailAndPassword(auth, inputUser, inputPass);
+            window.location.href = "user.html";
+          } catch (error) {
+            alert("Gagal Log Masuk: " + error.message);
+          }
+        }
+      }
+    });
+  </script>
+
+<!-- Floating Button Hubungi Pustakawan -->
+<a href="librarian.html" class="floating-contact-btn" title="Hubungi Pustakawan">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="headset-icon">
+    <path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 1 1 14 0v2h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+  </svg>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hubungi Pustakawan - Perpustakaan Shizuoka MJII</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Shojumaru&display=swap" rel="stylesheet">
+    
+    <!-- Fail CSS Utama -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Gaya Khusus Seksyen Hubungi Pustakawan */
+        .contact-section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .staff-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .staff-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .staff-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        }
+
+        .staff-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.25rem;
+            color: #2c3e50;
+        }
+
+        .staff-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb857;
+        }
+
+        @media (max-width: 600px) {
+            .staff-card {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            .btn-whatsapp {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Utama -->
+    <header class="main-header">
+        <div class="header-right">
+            <a href="index.html" class="logo-button">
+                <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+            </a>
+            <div class="brand-title">
+                <h1>Perpustakaan Shizuoka</h1>
+                <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+            </div>
+        </div>
+
+        <nav class="nav-left">
+      <ul>
+        <li><a href="index.html" class="btn">Utama</a></li>
+        <li><a href="about.html" class="btn">Info</a></li>
+        <li class="dropdown">
+          <a href="#" class="btn dropdown-toggle active">Perkhidmatan</a>
+          <ul class="dropdown-menu">
+            <li><a href="tempahan.html">Tempahan Bilik</a></li>
+            <li><a href="tesis.html">Senarai Tesis</a></li>
+            <li><a href="pinjaman.html">Pinjaman Tesis</a></li>
+            <li><a href="game.html">Pinjaman Permainan</a></li>
+            <li><a href="print.html">Rekod Photostat</a></li>
+            <li><a href="https://perpustakaan.mara.gov.my/cgi-bin/koha/opac-main.pl" target="_blank">Katalog OPAC MARA</a></li>
+          </ul>
+        </li>
+        <li><a href="admin.html" class="btn">Admin</a></li>
+      </ul>
+    </nav>
+    </header>
+
+    <main>
+        <!-- Seksyen Hubungi Pustakawan -->
+        <section class="contact-section">
+            <h2>Hubungi Pustakawan</h2>
+            
+            <div class="staff-container">
+                <!-- Kotak 1: Puan Hidayah -->
+                <div class="staff-card">
+                    <div class="staff-info">
+                        <h3>Puan Hidayah</h3>
+                        <p>Pustakawan</p>
+                    </div>
+                    <a href="https://wa.me/60142294277?text=Salam%20saya%20nak%20tempah%20bilik.%0ANama%20penuh%3A%0ANo.%20Phone%3A%0AKelas%3A%0ABilik%3A%0ATujuan%3A%0ATarikh%3A%0AMasa%20mula%3A%0AMasa%20Tamat%3A" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        Chat via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Kotak 2: Puan Sharilla -->
+                <div class="staff-card">
+                    <div class="staff-info">
+                        <h3>Puan Sharilla</h3>
+                        <p>Pembantu Tadbir Perpustakaan</p>
+                    </div>
+                    <a href="https://wa.me/60166224102?text=Salam%20saya%20nak%20tempah%20bilik.%0ANama%20penuh%3A%0ANo.%20Phone%3A%0AKelas%3A%0ABilik%3A%0ATujuan%3A%0ATarikh%3A%0AMasa%20mula%3A%0AMasa%20Tamat%3A" target="_blank" rel="noopener noreferrer" class="btn-whatsapp" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        Chat via WhatsApp
+                    </a>
+                </div>
+
+                <!-- Kotak 3: Azroie -->
+                <div class="staff-card">
+                    <div class="staff-info">
+                        <h3>Azroie</h3>
+                        <p>Pelajar Praktikal Perpustakaan</p>
+                    </div>
+                    <a href="https://wa.me/601116627906?text=Salam%20saya%20nak%20tempah%20bilik.%0ANama%20penuh%3A%0ANo.%20Phone%3A%0AKelas%3A%0ABilik%3A%0ATujuan%3A%0ATarikh%3A%0AMasa%20mula%3A%0AMasa%20Tamat%3A" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+                        Chat via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.</p>
+    </footer>
+
+</body>
+</html>

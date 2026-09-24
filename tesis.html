@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Senarai Tesis - Perpustakaan Shizuoka</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Shojumaru&display=swap" rel="stylesheet">
+
+  <!-- Fail CSS Utama -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header Utama -->
+  <header class="main-header">
+    <div class="header-right">
+      <a href="index.html" class="logo-button">
+        <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+      </a>
+      <div class="brand-title">
+        <h1>Perpustakaan Shizuoka</h1>
+        <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+      </div>
+    </div>
+
+    <nav class="nav-left">
+      <ul>
+        <li><a href="index.html" class="btn active">Utama</a></li>
+        <li><a href="about.html" class="btn">Info</a></li>
+        <li class="dropdown">
+          <a href="#" class="btn dropdown-toggle">Perkhidmatan</a>
+          <ul class="dropdown-menu">
+            <li><a href="tempahan.html">Status Bilik</a></li>
+            <li><a href="tesis.html">Senarai Tesis</a></li>
+            <li><a href="https://perpustakaan.mara.gov.my/cgi-bin/koha/opac-main.pl" target="_blank">Katalog OPAC MARA</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Container Utama -->
+  <main class="container">
+
+    <!-- Section Header -->
+    <section class="page-header reveal">
+      <h2>Senarai Tesis Projek Tahun Akhir (FYP)</h2>
+      <p>Koleksi Rekod Tesis Perpustakaan Shizuoka TVETMARA MJII</p>
+    </section>
+
+    <!-- Jadual Senarai Tesis & Carian -->
+    <div class="card reveal">
+      <h3>Carian & Rekod Tesis</h3>
+      
+      <!-- Baris Penapis & Carian -->
+      <div class="filter-grid">
+        <div class="form-group">
+          <label for="search-input">Cari Tajuk Tesis / No. Tesis / Katakunci:</label>
+          <input type="text" id="search-input" placeholder="Masukkan tajuk atau nombor tesis...">
+        </div>
+
+        <div class="form-group">
+          <label for="category-select">Pilih Jabatan:</label>
+          <select id="category-select">
+            <option value="ALL">-- Semua Jabatan --</option>
+            <option value="robotics">Robotics & Automation</option>
+            <option value="microelectronic">Microelectronic</option>
+            <option value="embedded">Embedded System</option>
+            <option value="measurem">Measurement & Control</option>
+            <option value="data">Data & Transmission</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Status Muat Turun Data -->
+      <div id="loading-status" class="status-loading">
+        Memuat turun data tesis dari Google Sheets...
+      </div>
+
+      <!-- Jadual Tesis -->
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-bil">BIL</th>
+              <th class="col-notesis">NO. TESIS</th>
+              <th>TAJUK TESIS</th>
+              <th class="col-jabatan">JABATAN</th>
+              <th class="col-tahun">TAHUN</th>
+            </tr>
+          </thead>
+          <tbody id="thesis-list">
+            <!-- Data dari Google Apps Script API -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.</p>
+  </footer>
+
+  <!-- Script Penarikan Data dari Google Apps Script -->
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby87oWuMWbeM-OJrhT4kv1pI8PZ_i_5ryMuPAcu-Jb-tkypuK5j31rYjnVoOt2Zq34NEg/exec";
+
+    let allThesisData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const rowsPerPage = 20;
+
+    async function loadThesisData() {
+      const statusDiv = document.getElementById('loading-status');
+      
+      try {
+        const response = await fetch(APPS_SCRIPT_URL);
+        if (!response.ok) {
+          throw new Error(`Ralat respons pelayan: ${response.status}`);
+        }
+
+        const data = await response.json();
+        allThesisData = [];
+
+        // Memproses JSON daripada Google Apps Script
+        const records = Array.isArray(data) ? data : (data.rekod_fyp || data.data || []);
+
+        if (Array.isArray(records) && records.length > 0) {
+          records.forEach(item => {
+            if (item && (item.tajuk_tesis || item.tajuk)) {
+              const categoryKey = item.categoryKey || item.jabatan || item.department || 'ALL';
+              allThesisData.push({
+                noTesis: item.bil || item.noTesis || item.no_tesis || '-',
+                tajuk: item.tajuk_tesis || item.tajuk,
+                tahun: item.tahun || '-',
+                categoryKey: String(categoryKey),
+                categoryName: item.categoryName || formatCategoryName(categoryKey)
+              });
+            }
+          });
+        } else if (typeof data === 'object') {
+          for (let categoryKey in data) {
+            let items = data[categoryKey];
+            if (Array.isArray(items)) {
+              items.forEach(item => {
+                if (item && (item.tajuk_tesis || item.tajuk)) {
+                  allThesisData.push({
+                    noTesis: item.bil || item.noTesis || item.no_tesis || '-',
+                    tajuk: item.tajuk_tesis || item.tajuk,
+                    tahun: item.tahun || '-',
+                    categoryKey: String(categoryKey),
+                    categoryName: formatCategoryName(categoryKey)
+                  });
+                }
+              });
+            }
+          }
+        }
+
+        if (allThesisData.length > 0) {
+          statusDiv.innerText = `Jumlah keseluruhan: ${allThesisData.length} tesis dijumpai.`;
+          filterData();
+        } else {
+          statusDiv.innerText = "Tiada rekod tesis dijumpai.";
+          renderThesisTable();
+        }
+
+      } catch (error) {
+        console.error(error);
+        statusDiv.innerText = "Ralat semasa memuat turun data: " + error.message;
+      }
+    }
+
+    function formatCategoryName(key) {
+      if (!key || key === 'ALL') return 'LAIN-LAIN';
+      return key.replace(/_/g, ' ').toUpperCase();
+    }
+
+    // Fungsi carian & penapis jabatan yang fleksibel & kalis ralat ejaan
+    function filterData() {
+      const searchKeyword = document.getElementById('search-input').value.toLowerCase().trim();
+      const selectedCategory = document.getElementById('category-select').value.toLowerCase().trim();
+
+      filteredData = allThesisData.filter(item => {
+        // Semakan carian katakunci (Tajuk atau No Tesis)
+        const matchesSearch = item.tajuk.toLowerCase().includes(searchKeyword) ||
+                              String(item.noTesis).toLowerCase().includes(searchKeyword);
+        
+        // Semakan Jabatan
+        let matchesCategory = false;
+        if (selectedCategory === 'all') {
+          matchesCategory = true;
+        } else {
+          // Bersihkan teks daripada simbol "_" untuk membolehkan padanan ejaan
+          const catKey = item.categoryKey.toLowerCase().replace(/_/g, ' ');
+          const catName = item.categoryName.toLowerCase().replace(/_/g, ' ');
+          
+          matchesCategory = catKey.includes(selectedCategory) || catName.includes(selectedCategory);
+        }
+
+        return matchesSearch && matchesCategory;
+      });
+
+      currentPage = 1;
+      renderThesisTable();
+    }
+
+    function renderThesisTable() {
+      const tableBody = document.getElementById('thesis-list');
+      tableBody.innerHTML = '';
+
+      if (filteredData.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="5" class="text-center p-20">Tiada data tesis yang sepadan dengan carian/jabatan yang dipilih.</td></tr>`;
+        updatePaginationControls(0);
+        return;
+      }
+
+      const startIndex = (currentPage - 1) * rowsPerPage;
+      const endIndex = startIndex + rowsPerPage;
+      const pageData = filteredData.slice(startIndex, endIndex);
+
+      pageData.forEach((item, index) => {
+        const globalIndex = startIndex + index + 1;
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="text-center"><strong>${globalIndex}</strong></td>
+          <td><strong>${item.noTesis}</strong></td>
+          <td><strong>${item.tajuk}</strong></td>
+          <td><span class="badge-category">${item.categoryName}</span></td>
+          <td class="text-center"><span class="badge-year">${item.tahun}</span></td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      updatePaginationControls(filteredData.length);
+    }
+
+    function updatePaginationControls(totalItems) {
+      const totalPages = Math.ceil(totalItems / rowsPerPage) || 1;
+      
+      let paginationContainer = document.getElementById('pagination-container');
+      
+      if (!paginationContainer) {
+        paginationContainer = document.createElement('div');
+        paginationContainer.id = 'pagination-container';
+        
+        document.querySelector('.table-responsive').after(paginationContainer);
+      }
+
+      paginationContainer.innerHTML = `
+        <button id="prev-btn" class="pagination-btn" ${currentPage === 1 ? 'disabled' : ''}>
+          &laquo; Previous
+        </button>
+        
+        <span class="page-info">Halaman <strong>${currentPage}</strong> daripada <strong>${totalPages}</strong> (Jumlah: ${totalItems} tesis)</span>
+        
+        <button id="next-btn" class="pagination-btn" ${currentPage >= totalPages ? 'disabled' : ''}>
+          Next &raquo;
+        </button>
+      `;
+
+      document.getElementById('prev-btn').onclick = () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderThesisTable();
+          document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('next-btn').onclick = () => {
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderThesisTable();
+          document.querySelector('.card').scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+    }
+
+    document.getElementById('search-input').addEventListener('input', filterData);
+    document.getElementById('category-select').addEventListener('change', filterData);
+
+    window.onload = function() {
+      loadThesisData();
+      revealOnScroll();
+    };
+
+    function revealOnScroll() {
+      const reveals = document.querySelectorAll(".reveal");
+      const windowHeight = window.innerHeight;
+      reveals.forEach((element) => {
+        const elementTop = element.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 50) {
+          element.classList.add("active");
+        }
+      });
+    }
+    window.addEventListener("scroll", revealOnScroll);
+  </script>
+
+  <!-- Floating Button Hubungi Pustakawan -->
+  <a href="librarian.html" class="floating-contact-btn" title="Hubungi Pustakawan">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="headset-icon">
+      <path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 1 1 14 0v2h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+    </svg>
+  </a>
+
+</body>
+</html>

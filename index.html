@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan Shizuoka - MJII</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Utama (Logo Kiri, Navigasi Kanan) -->
+    <header class="main-header">
+        <!-- 1. Brand/Logo di Kiri -->
+        <div class="header-right">
+            <a href="index.html" class="logo-button">
+                <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+            </a>
+            <div class="brand-title">
+                <h1>Perpustakaan Shizuoka</h1>
+                <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+            </div>
+        </div>
+
+        <!-- 2. Navigasi di Kanan -->
+        <nav class="nav-left">
+            <ul>
+                 <li><a href="index.html" class="btn active">Utama</a></li>
+                 <li><a href="about.html" class="btn">Info</a></li>
+                 <li class="dropdown">
+                    <a href="#" class="btn dropdown-toggle">Perkhidmatan</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="tempahan.html">Tempahan Bilik</a></li>
+                        <li><a href="tesis.html">Senarai Tesis</a></li>
+                        <li><a href="pinjaman.html">Pinjaman Bahan Offline</a></li>
+                        <li><a href="game.html">Pinjaman Permainan</a></li>
+                        <li><a href="print.html">Rekod Photostat</a></li>
+                        <li><a href="https://perpustakaan.mara.gov.my/cgi-bin/koha/opac-main.pl" target="_blank">Katalog OPAC MARA</a></li>
+                    </ul>
+                 </li>
+                 <li><a href="admin.html" class="btn">Admin</a></li>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Section Hero (Ruang Gambar Background & Ucapan Selamat Datang) -->
+        <!-- Import Google Font Jepun (Shojumaru) & Font Teks (Poppins) -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Shojumaru&display=swap" rel="stylesheet">
+
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="welcome-text">Selamat Datang ke</span>
+                <h2 class="japanese-title">Perpustakaan Shizuoka</h2>
+            </div>
+        </section>
+
+        <!-- Section Masa Perkhidmatan -->
+        <section class="waktu-perkhidmatan reveal">
+            <h2>_</h2>
+            <div class="jadual-waktu">
+                <div class="info-text">
+                    <h2>Waktu Perkhidmatan</h2>
+                    <p><strong>Isnin - Jumaat:</strong> 8:00 AM - 5:00 PM, 8:00 PM - 12:00 AM</p>
+                    <p><strong>Rehat:</strong> 12:15 PM - 2:45 PM (Jumaat sahaja)</p>
+                    <p><strong>Tutup pada Jumaat Malam, Sabtu, Ahad dan Cuti Umum </strong></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 Box Utama -->
+        <section class="pautan-pintas reveal">
+            <div class="card box-tesis">
+                <h3>Senarai Tesis</h3>
+                <p>Akses koleksi tesis dan hasil kajian pelajar.</p>
+                <a href="tesis.html" class="btn-card">Lihat Tesis</a>
+            </div>
+
+            <div class="card box-tempahan">
+                <h3>Tempah Bilik</h3>
+                <p>Tempah bilik perbincangan atau kemudahan perpustakaan.</p>
+                <a href="tempahan.html" class="btn-card">Tempah Sekarang</a>
+            </div>
+
+            <div class="card box-koha">
+                <h3>Katalog OPAC MARA</h3>
+                <p>Akses katalog perpustakaan MARA secara online.</p>
+                <a href="https://perpustakaan.mara.gov.my/cgi-bin/koha/opac-main.pl" target="_blank" class="btn-card">Lihat Katalog</a>
+            </div>
+        </section>
+
+        <!-- Section QR Code -->
+        <section class="qr-section reveal">
+            <div class="qr-card">
+                <h3>Pendaftaran Keahlian</h3>
+                <p>Imbas QR di bawah untuk mendaftar keahlian perpustakaan.</p>
+                <div class="qr-image">
+                    <a href="https://forms.gle/o65YC8k6CQ1by3xU6" target="_blank" rel="noopener noreferrer">
+                    <img src="images/qrkeahlian.png" alt="QR Code Keahlian Perpustakaan">
+                    </a>
+                </div>
+            </div>
+
+            <div class="qr-card">
+                <h3>Borang Maklum Balas</h3>
+                <p>Imbas QR di bawah untuk memberikan maklum balas perkhidmatan kami.</p>
+                <div class="qr-image">
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLScvPcDqHRawNGC61DE-crxdkluAyNhLutgWNqtUYxRdT0iz7w/viewform" target="_blank" rel="noopener noreferrer">
+                    <img src="images/qrmaklum.png" alt="QR Code Maklum Balas">
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+    <p>&copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.</p>
+  </footer>
+
+    <!-- Skrip untuk Animasi Fade-In / Naik Ke Atas Masa Scroll -->
+    <script>
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll(".reveal");
+            const windowHeight = window.innerHeight;
+            const elementVisible = 80;
+
+            reveals.forEach((element) => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealOnScroll);
+        window.addEventListener("load", revealOnScroll);
+    </script>
+
+    <!-- Floating Button Hubungi Pustakawan -->
+<a href="librarian.html" class="floating-contact-btn" title="Hubungi Pustakawan">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="headset-icon">
+    <path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 1 1 14 0v2h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+  </svg>
+</a>
+
+</body>
+</html>

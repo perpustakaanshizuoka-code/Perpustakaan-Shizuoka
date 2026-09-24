@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BORANG BAHAN</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h1>BORANG PINJAMAN/PEMULANGAN BAHAN PERPUSTAKAAN</h1>
+
+    <form id="borangPerpustakaan">
+        <div class="form-group">
+            <label for="bahan">PILIH BAHAN:</label>
+            <select name="bahan" id="bahan" required>
+                <option value="BUKU">BUKU</option>
+                <option value="MAJALAH">MAJALAH</option>
+                <option value="CD">CD</option>
+                <option value="LAIN-LAIN">LAIN-LAIN</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fname">NAMA PENUH PEMINJAM:</label>
+            <input type="text" id="fname" name="fname" required>
+        </div>
+
+        <div class="form-group">
+            <label for="lname">NO GAJI/ NO KAD PENGENALAN:</label>
+            <input type="text" id="lname" name="lname" required>
+        </div>
+
+        <div class="form-group">
+            <label for="notel">NO TEL HP:</label>
+            <input type="text" id="notel" name="notel" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tajuk">TAJUK BUKU:</label>
+            <input type="text" id="tajuk" name="tajuk" required>
+        </div>
+
+        <div class="form-group">
+            <label for="aksesen">NO AKSESEN:</label>
+            <input type="text" id="aksesen" name="aksesen" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tarikh_pinjam">TARIKH PINJAM:</label>
+            <input type="date" id="tarikh_pinjam" name="tarikh_pinjam" required>
+        </div>
+
+        <div class="form-group">
+            <label for="tarikh_pulang">TARIKH PULANG:</label>
+            <input type="date" id="tarikh_pulang" name="tarikh_pulang">
+        </div>
+
+        <div class="form-group">
+            <label for="status">STATUS:</label>
+            <select name="status" id="status" required>
+                <option value="PINJAM">PINJAM</option>
+                <option value="PULANG">PULANG</option>
+            </select>
+        </div>
+
+        <input type="submit" id="btnHantar" value="HANTAR">
+    </form>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbyRJtFxybRo0z8-HTIKGzoQC4IRILZ1cmaTpEaGn6XoQhSfXdIPDKhjkT-D4Xoq9CPG/exec';
+    const form = document.getElementById('borangPerpustakaan');
+    const btnHantar = document.getElementById('btnHantar');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        // Tukar teks butang semasa menghantar
+        btnHantar.value = "MENGHANTAR...";
+        btnHantar.disabled = true;
+
+        fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+            .then(response => {
+                alert('Data berjaya dihantar ke Google Sheets!');
+                form.reset(); // Kosongkan borang selepas berjaya
+                btnHantar.value = "HANTAR";
+                btnHantar.disabled = false;
+            })
+            .catch(error => {
+                alert('Ralat! Data gagal dihantar.');
+                console.error('Error!', error.message);
+                btnHantar.value = "HANTAR";
+                btnHantar.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>

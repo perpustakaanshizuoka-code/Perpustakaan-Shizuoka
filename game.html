@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinjaman Alat Permainan - Perpustakaan Shizuoka</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="main-header">
+    <div class="header-right">
+      <a href="index.html" class="logo-button">
+        <img src="images/tvetmara.jpg" alt="Logo TVET MARA">
+      </a>
+      <div class="brand-title">
+        <h1>Perpustakaan Shizuoka</h1>
+        <p>TVETMARA MARA-Japan Industrial Institute (MJII)</p>
+      </div>
+    </div>
+
+    <nav class="nav-left">
+      <ul>
+        <li><a href="index.html" class="btn">Utama</a></li>
+        <li><a href="about.html" class="btn">Info</a></li>
+        <li class="dropdown">
+          <a href="#" class="btn dropdown-toggle active">Perkhidmatan</a>
+          <ul class="dropdown-menu">
+            <li><a href="tempahan.html">Tempahan Bilik</a></li>
+            <li><a href="tesis.html">Senarai Tesis</a></li>
+            <li><a href="pinjaman.html">Pinjaman Tesis</a></li>
+            <li><a href="game.html">Pinjaman Permainan</a></li>
+            <li><a href="print.html">Rekod Photostat</a></li>
+            <li><a href="https://perpustakaan.mara.gov.my/cgi-bin/koha/opac-main.pl" target="_blank">Katalog OPAC MARA</a></li>
+          </ul>
+        </li>
+        <li><a href="admin.html" class="btn">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="card" style="max-width: 600px; margin: 20px auto;">
+      <h2>Borang Pinjaman Alat Permainan</h2>
+      <p style="font-size: 0.9rem; color: #666; margin-bottom: 20px;">Sila isi maklumat di bawah untuk menempah / meminjam alat permainan indoor.</p>
+
+      <form id="form-permainan">
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="game-tarikh">Tarikh Pinjam:</label>
+          <input type="date" id="game-tarikh" class="form-control" required style="width: 100%; padding: 8px; box-sizing: border-box; margin-top: 5px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="game-nama">Nama Peminjam:</label>
+          <input type="text" id="game-nama" class="form-control" required placeholder="Contoh: Ahmad" style="width: 100%; padding: 8px; box-sizing: border-box; margin-top: 5px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 15px;">
+          <label for="game-jabatan">Jabatan:</label>
+          <input type="text" id="game-jabatan" class="form-control" required placeholder="Contoh: Jabatan Kejuruteraan Mekanikal" style="width: 100%; padding: 8px; box-sizing: border-box; margin-top: 5px;">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label for="game-jenis">Jenis Permainan:</label>
+          <select id="game-jenis" class="form-control" required style="width: 100%; padding: 8px; box-sizing: border-box; margin-top: 5px;">
+            <option value="">-- Pilih Jenis Permainan --</option>
+            <option value="Catur (Chess)">Catur (Chess)</option>
+            <option value="Carrom">Carrom</option>
+            <option value="Sahiba / Scrabble">Sahiba / Scrabble</option>
+            <option value="Jenga">Jenga</option>
+            <option value="Uno Card / Uno Stacko">Uno Card / Uno Stacko</option>
+            <option value="Dam Ular / Dam Doji">Dam Ular / Dam Doji</option>
+            <option value="Lain-lain">Lain-lain Permainan</option>
+          </select>
+        </div>
+
+        <button type="submit" id="btn-submit" class="btn-submit" style="width: 100%; padding: 10px; background: #b71c1c; color: white; border: none; font-weight: bold; cursor: pointer; border-radius: 4px;">Simpan Rekod Pinjaman</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; TVETMARA MARA-Japan Industrial Institute (MJII). Hak Cipta Terpelihara. Sistem Pengurusan Perpustakaan Shizuoka.</p>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCsUiMDYZrWaB0WU2jAFGA-1BDhrGIN_MU",
+      authDomain: "shizuoka-library.firebaseapp.com",
+      projectId: "shizuoka-library",
+      storageBucket: "shizuoka-library.firebasestorage.app",
+      messagingSenderId: "680884767902",
+      appId: "1:6808847767902:web:131ff063a25885a64ebf8f",
+      measurementId: "G-40MPVEK8W3"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbznHRGOYN2t3en4Zf_oYcAq7E7IT3SD6qKkeR6f76jp0yMOteB4kChjAdB91RqVJmpoOw/exec";
+
+    document.getElementById('game-tarikh').value = new Date().toISOString().split('T')[0];
+
+    async function sendToGoogleSheet(url, payload) {
+      try {
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch (err) {
+        console.error("Gagal hantar ke Google Sheet:", err);
+      }
+    }
+
+    document.getElementById('form-permainan').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const submitBtn = document.getElementById('btn-submit');
+      submitBtn.innerText = "Menghantar...";
+      submitBtn.disabled = true;
+
+      const tarikh = document.getElementById('game-tarikh').value;
+      const nama = document.getElementById('game-nama').value;
+      const jabatan = document.getElementById('game-jabatan').value;
+      const jenis = document.getElementById('game-jenis').value;
+
+      const payload = {
+        tarikh,
+        nama,
+        jabatan,
+        jenis,
+        created: new Date().toISOString()
+      };
+
+      try {
+        await addDoc(collection(db, "shizuoka_pinjam_permainan"), payload);
+
+        await sendToGoogleSheet(SCRIPT_URL, {
+          tab: "Pinjaman Permainan",
+          tarikh,
+          nama,
+          jabatan,
+          jenis
+        });
+
+        alert("Rekod pinjaman alat permainan berjaya disimpan!");
+        e.target.reset();
+        document.getElementById('game-tarikh').value = new Date().toISOString().split('T')[0];
+      } catch (err) {
+        alert("Ralat semasa menyimpan rekod: " + err.message);
+      } finally {
+        submitBtn.innerText = "Simpan Rekod Pinjaman";
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+
+  <a href="librarian.html" class="floating-contact-btn" title="Hubungi Pustakawan">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="headset-icon">
+      <path d="M12 1a9 9 0 0 0-9 9v7a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-2a7 7 0 1 1 14 0v2h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-7a9 9 0 0 0-9-9z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
